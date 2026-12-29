@@ -51,7 +51,7 @@ canvas#c{width:auto;background:#17130f}#anhs{display:grid;grid-template-columns:
 <nav id=buoc aria-label="Các bước"><button data-b=1><b>1</b>Câu lệnh</button><button data-b=2><b>2</b>Kịch bản</button><button data-b=3><b>3</b>Xem thử</button><button data-b=4><b>4</b>Phim</button></nav></header>
 <main><div class=cot>
 <section data-b=1><h2>Bạn muốn làm phim gì?</h2><p>Cảnh và nhân vật đều do máy vẽ, bạn chỉ cần kịch bản.</p>
-<div class=loai id=loai role=group aria-label="Kiểu phim"><button data-k=ke aria-pressed=true>Một người kể<small>Chuyện du học, chuyện đời. Một giọng kể, hình diễn theo từng câu.</small></button><button data-k=duhoc aria-pressed=false>Chuyện du học, nhiều vai<small>Nhân vật tự nói với nhau, mỗi người một giọng, miệng cử động theo tiếng.</small></button><button data-k=cotich aria-pressed=false>Truyện cổ tích<small>Có lời dẫn và nhân vật nói: Bụt, vua, công chúa, Tấm Cám…</small></button></div>
+<div class=loai id=loai role=group aria-label="Kiểu phim"><button data-k=ke aria-pressed=true>Một người kể<small>Chuyện Coder ở Đảo, IT & Phú Quốc. Một giọng kể, hình diễn theo từng câu.</small></button><button data-k=duhoc aria-pressed=false>Chuyện ở Đảo, nhiều vai<small>Nhân vật tự nói với nhau, mỗi người một giọng, miệng cử động theo tiếng.</small></button><button data-k=cotich aria-pressed=false>Truyện cổ tích<small>Có lời dẫn và nhân vật nói: Bụt, vua, công chúa, Tấm Cám…</small></button></div>
 <label>Bạn muốn kể chuyện gì? (có thể để trống)<textarea id=ytuong rows=3></textarea></label>
 <label>Phim dài<select id=dai><option value=1>Khoảng 1 phút</option><option value=1.5>Khoảng 1 phút rưỡi</option><option value=2>Khoảng 2 phút</option><option value=3>Khoảng 3 phút</option><option value=5>Khoảng 5 phút</option></select></label>
 <div class=ds><button id=l2 class=chinh>Chép câu lệnh viết phim<small>Dán vào ChatGPT hoặc Gemini, nó viết luôn kịch bản đúng dạng.</small></button><button id=l3>Chép lệnh gợi ý 10 chuyện<small>Chưa biết kể gì thì dùng nút này, rồi nhắn số chuyện bạn thích.</small></button><button id=l5>Chép lệnh sửa cho hay hơn<small>Dán ngay sau khi nó viết xong, nếu thấy còn nhạt.</small></button></div>
@@ -111,10 +111,10 @@ CỬ CHỈ: ${cuDs()}.
 ${k==='ke'?`ĐỒ VẬT: ${DO_VAT.ten.join(', ')}.\n`:''}ĐỒ CẦM TAY: trong ngoặc viết "cầm" và tên đồ, ví dụ (cười, cầm bó hoa), (đọc sách), (kéo vali), (đeo kính). Có sẵn: ${doDs()}. Cần món khác thì cứ viết tên, tối đa ba món mới, phần mềm sẽ tự vẽ.\nNét mặt và cử chỉ chỉ dùng trong danh sách, đừng bịa tên mới.`}
 const doDs=()=>Object.values(VAT).filter(v=>!v.tu&&v.cam!=='dat').map(v=>v.ten).join(', ')
 const HOC=`CHUYỆN PHẢI NHƯ THẾ NÀO
-- Chuyện mà ai từng đi du học nghe xong cũng nói "đúng rồi, tao cũng bị". Một tình huống thật, rắc rối dần lên hai ba nấc, gần cuối có một bất ngờ vừa phải đã gài sẵn từ đầu.
+- Chuyện mà dân IT hoặc người sống ở đảo nghe xong cũng nói "đúng rồi, y chang luôn". Một tình huống thật, rắc rối dần lên hai ba nấc, gần cuối có một bất ngờ vừa phải đã gài sẵn từ đầu.
 - Buồn cười hoặc ấm lòng đều được, không sướt mướt, không dàn dựng, không giảng đạo lý.
 - Người này đáp người kia như ngoài đời, giọng miền Bắc, ngắn, tỉnh.
-- Không bịa luật, học phí, mức lương, tên trường. Không quảng cáo, không hứa thu nhập, không mời đi du học. Không chê ngoại hình, vùng miền hay dân tộc nào.`
+- Không bịa thông tin kỹ thuật sai sự thật, không quảng cáo lố, không chê ngoại hình, vùng miền hay dân tộc nào.`
 const CT=`CHUYỆN PHẢI NHƯ THẾ NÀO
 - Truyện dân gian Việt Nam hoặc truyện mới viết theo lối cổ tích. Nếu là truyện dân gian thì tự kể lại bằng lời của bạn, không chép sách.
 - Trẻ em nghe hiểu ngay, câu ngắn, có hình ảnh, giọng miền Bắc. Có thử thách, có phép màu, người tốt phải tự mình làm điều đúng.
@@ -122,7 +122,7 @@ const CT=`CHUYỆN PHẢI NHƯ THẾ NÀO
 - Lời dẫn KỂ và lời thoại xen kẽ, không để quá ba câu KỂ liền nhau.`
 const de=()=>{const y=$('ytuong').value.trim();return (y?`CHUYỆN TÔI MUỐN KỂ: ${y}`:'CHỦ ĐỀ: bạn tự chọn một chuyện nhỏ, ít người kể.')+(DS.length?`\nĐÃ LÀM RỒI, đừng lặp lại: ${[...new Set(DS)].slice(0,20).join('; ')}.`:'')}
 const MAUK={ke:'mot_nguoi_ke',duhoc:'nhieu_vai',cotich:'co_tich'},MAUT={};const layMau=async k=>MAUT[k]||(MAUT[k]=(await(await fetch('/am/mau/'+MAUK[k]+'.txt')).text()).trim())
-const lenh=async()=>`Bạn viết kịch bản phim hoạt hình ngắn khung dọc cho TikTok và Facebook. ${che==='ke'?'Phim do MỘT NGƯỜI kể, xưng "tôi", người khác nói gì thì "tôi" thuật lại.':che==='duhoc'?'Phim về du học sinh Việt Nam ở Đài Loan, nhân vật tự nói với nhau, xen vài câu lời dẫn xưng "tôi".':'Phim truyện cổ tích cho cả nhà, có người dẫn chuyện và nhân vật tự nói.'}
+const lenh=async()=>`Bạn viết kịch bản phim hoạt hình ngắn khung dọc cho TikTok và Facebook. ${che==='ke'?'Phim do MỘT NGƯỜI kể, xưng "tôi", người khác nói gì thì "tôi" thuật lại (chủ đề Coder ở Đảo: kiến thức IT, lập trình và chuyện ở Đảo Phú Quốc).':che==='duhoc'?'Phim về lập trình viên / dân IT sống và làm việc tại Đảo Phú Quốc, nhân vật tự nói với nhau, xen vài câu lời dẫn xưng "tôi".':'Phim truyện cổ tích cho cả nhà, có người dẫn chuyện và nhân vật tự nói.'}
 
 NẾU Ở TRÊN tôi đã chọn một chuyện bạn gợi ý thì viết đúng chuyện đó.
 ${de()}
@@ -147,7 +147,7 @@ TRẢ VỀ: chỉ kịch bản trong MỘT khối mã, không giải thích. Sau
 BÀI ĐĂNG:
 FACEBOOK: 3 đến 5 câu kể như tâm sự, không lộ cú lật, câu cuối hỏi người đọc${che==='cotich'?'':', ghi "(Câu chuyện hư cấu)"'}.
 TIKTOK: 1 câu ngắn gợi tò mò, kèm 5 hashtag.`
-const lenhY=()=>`Bạn viết phim hoạt hình ngắn cho kênh ${che==='cotich'?'truyện cổ tích Việt Nam':'"Chuyện du học", đời thường của du học sinh Việt Nam ở Đài Loan'}, mỗi phim khoảng ${$('dai').value.replace('.',',')} phút.\n${de()}\n\n${che==='cotich'?CT:HOC}\n\nHãy gợi ý 10 chuyện khác hẳn nhau, mỗi chuyện 3 dòng: tên phim; chuyện gì xảy ra; câu chốt. CHƯA viết kịch bản. Tôi sẽ nhắn số chuyện tôi chọn, rồi gửi câu lệnh viết phim.`
+const lenhY=()=>`Bạn viết phim hoạt hình ngắn cho kênh ${che==='cotich'?'truyện cổ tích Việt Nam':'"Coder ở Đảo", kiến thức IT và chuyện đời thường ở Đảo Phú Quốc'}, mỗi phim khoảng ${$('dai').value.replace('.',',')} phút.\n${de()}\n\n${che==='cotich'?CT:HOC}\n\nHãy gợi ý 10 chuyện khác hẳn nhau, mỗi chuyện 3 dòng: tên phim; chuyện gì xảy ra; câu chốt. CHƯA viết kịch bản. Tôi sẽ nhắn số chuyện tôi chọn, rồi gửi câu lệnh viết phim.`
 const lenhSua=()=>`Hãy đóng vai người đang lướt TikTok, chưa biết gì về câu chuyện. Đọc lại kịch bản vừa viết ở trên.\n1. Chấm từng mục theo thang 10, trích một câu làm bằng chứng: hai câu đầu có làm dừng tay không, nghe một lần có hiểu không, có cảm xúc thật không, có chỗ nào dàn dựng hoặc giảng đạo lý không, câu chốt có hay không.\n2. Chỉ ra câu thừa, câu sáo, chỗ khó hiểu.\n3. Viết lại TOÀN BỘ kịch bản cho mục nào cũng từ 8 điểm. Giữ đúng định dạng và độ dài, chỉ dùng nơi, nhân vật, cử chỉ trong danh sách cũ, có đủ BÀI ĐĂNG. Kịch bản đặt trong một khối mã.`
 async function chep(t,b){let ok=1;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}const n=b.dataset.n||(b.dataset.n=b.innerHTML);b.textContent=ok?'Đã chép':'Máy không cho chép, hãy thử lại';if(ok)noi('Đã chép. Mở AI rồi dán vào');setTimeout(()=>b.innerHTML=n,2600)}
 $('l2').onclick=async()=>chep(await lenh(),$('l2'));$('l3').onclick=()=>chep(lenhY(),$('l3'));$('l5').onclick=()=>chep(lenhSua(),$('l5'))

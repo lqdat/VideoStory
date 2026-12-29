@@ -969,7 +969,7 @@ function makePosts(scriptText) {
   const d = parse(scriptText || '');
   const bl = d.blocks.filter(b => !b.cta);
   const cta = d.blocks.find(b => b.cta);
-  const title = d.title || (bl[0] ? bl[0].big : 'Video du học');
+  const title = d.title || (bl[0] ? bl[0].big : 'Video Coder ở Đảo');
   const contact = (localStorage.getItem('hdvt_contact') || 'Hotline/Zalo: 0912 434 666').trim();
   const tags = hashtags(scriptText);
   const hook = bl[0] ? bl[0].say : title;
